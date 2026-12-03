@@ -1,8 +1,9 @@
+import './globals.css'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
 export const metadata: Metadata = {
-  title: 'RELPOS | ระบบจัดการประกาศอสังหาริมทรัพย์',
+  title: 'RELMS | ระบบจัดการประกาศอสังหาริมทรัพย์',
   description: 'ระบบจัดการงานลงขายและให้เช่าอสังหาริมทรัพย์ออนไลน์',
 }
 

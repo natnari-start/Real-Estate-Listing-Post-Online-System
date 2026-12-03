@@ -1,0 +1,41 @@
+import { z } from 'zod'
+import type { Database, Tables } from './supabase/database.types'
+
+export const statuses = {
+  available: 'ว่าง', selling: 'กำลังขาย', renting: 'กำลังให้เช่า',
+  reserved: 'จอง', sold: 'ขายแล้ว', rented: 'ให้เช่าแล้ว', withdrawn: 'ถอนประกาศ',
+} satisfies Record<Database['public']['Enums']['property_status'], string>
+export const outcomes = {
+  connected: 'ติดต่อได้', no_answer: 'ไม่รับสาย', wrong_number: 'เบอร์ผิด',
+  still_available: 'ยังว่าง', sold: 'ขายแล้ว', rented: 'ให้เช่าแล้ว',
+  changed_mind: 'เปลี่ยนใจ', appointment: 'นัดหมาย',
+}
+export type Property = Tables<'properties'>
+
+const optionalText = z.string().trim().max(4000).transform((value) => value || null)
+const optionalNumber = z.union([z.literal('').transform(() => null), z.coerce.number().finite().nonnegative()])
+const optionalInteger = z.union([z.literal('').transform(() => null), z.coerce.number().int().min(0).max(2147483647)])
+export const propertySchema = z.object({
+  title: z.string().trim().min(1).max(200), property_type: z.string().trim().min(1).max(100),
+  status: z.enum(Object.keys(statuses) as [keyof typeof statuses, ...Array<keyof typeof statuses>]),
+  condition: z.enum(['', 'new', 'resale']).transform((value) => value || null),
+  owner_id: z.union([z.literal('').transform(() => null), z.uuid()]),
+  project_name: optionalText, address: optionalText, province: optionalText, district: optionalText,
+  price_sale: optionalNumber, price_rent: optionalNumber, terms: optionalText,
+  area_sqm: optionalNumber, land_area_sqwa: optionalNumber, bedrooms: optionalInteger,
+  bathrooms: optionalInteger, parking: optionalInteger, age_years: optionalInteger,
+  facilities: optionalText, highlights: optionalText, transport: optionalText,
+  media_urls: optionalText.refine((value) => !value || value.split(/\s+/).every((url) => z.httpUrl().safeParse(url).success)),
+  document_status: optionalText, viewing_instructions: optionalText,
+})
+
+export function bangkokToday() {
+  const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Bangkok' }).format(new Date())
+  const start = new Date(date + 'T00:00:00+07:00')
+  return { start: start.toISOString(), end: new Date(start.getTime() + 86_400_000).toISOString() }
+}
+export function displayDate(value: string | null) {
+  return value ? new Intl.DateTimeFormat('th-TH', {
+    dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok',
+  }).format(new Date(value)) : '—'
+}
