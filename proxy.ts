@@ -20,4 +20,4 @@ export async function proxy(request: NextRequest) {
   return response
 }
 
-export const config = { matcher: ['/dashboard/:path*', '/properties/:path*', '/calls/:path*'] }
+export const config = { matcher: ['/dashboard/:path*', '/properties/:path*', '/calls/:path*', '/login/new-password'] }
