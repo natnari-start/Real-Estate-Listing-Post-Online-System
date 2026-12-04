@@ -1,7 +1,7 @@
 import { ActionForm } from '@/components/form'
 import { PriceInput } from '@/components/price-input'
 import { authenticated } from '@/lib/supabase/server'
-import { statuses, type Property } from '@/lib/properties'
+import { statuses, workflowStatuses, type Property } from '@/lib/properties'
 import { saveProperty } from './actions'
 
 type Field = [keyof Property, string, ('text' | 'number' | 'integer' | 'textarea')?]
@@ -31,7 +31,7 @@ export async function PropertyForm({ property }: { property?: Property }) {
   return <ActionForm action={saveProperty.bind(null, property?.id ?? null)} label="บันทึกทรัพย์">
     {section('ข้อมูลพื้นฐาน', [['title','ชื่อทรัพย์'], ['property_type','ประเภททรัพย์'], ['project_name','ชื่อโครงการ'], ['address','ที่อยู่'], ['province','จังหวัด'], ['district','อำเภอ / เขต']], <>
       <label>สภาพทรัพย์<select name="condition" defaultValue={property?.condition ?? ''}><option value="">ไม่ระบุ</option><option value="new">มือหนึ่ง</option><option value="resale">มือสอง</option></select></label>
-      <label>สถานะ<select name="status" defaultValue={property?.status ?? 'available'}>{Object.entries(statuses).map(([key,label]) => <option key={key} value={key}>{label}</option>)}</select></label>
+      <label>สถานะ<select name="status" defaultValue={property?.status ?? 'pending_post'}>{Object.entries(statuses).filter(([key]) => Object.hasOwn(workflowStatuses, key) || key === property?.status).map(([key,label]) => <option key={key} value={key}>{label}</option>)}</select></label>
     </>)}
     {section('ราคาและเงื่อนไข', [], <>
       <label>ราคาขาย (ล้านบาท)<PriceInput name="price_sale" value={property?.price_sale} placeholder="เช่น 3.25" /></label>

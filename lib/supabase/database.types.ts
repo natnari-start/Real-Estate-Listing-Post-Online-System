@@ -109,11 +109,55 @@ export type Database = {
           },
         ]
       }
+      leads: {
+        Row: {
+          id: string
+          workspace_id: string
+          property_id: string
+          listing_id: string | null
+          full_name: string
+          phone: string
+          source_channel: string
+          status: string
+          notes: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          workspace_id?: string
+          property_id: string
+          listing_id?: string | null
+          full_name: string
+          phone: string
+          source_channel: string
+          status?: string
+          notes?: string | null
+          created_at?: string
+        }
+        Update: Partial<Database["public"]["Tables"]["leads"]["Row"]>
+        Relationships: [
+          {
+            foreignKeyName: "leads_workspace_id_property_id_fkey"
+            columns: ["workspace_id", "property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["workspace_id", "id"]
+          },
+          {
+            foreignKeyName: "leads_workspace_id_property_id_listing_id_fkey"
+            columns: ["workspace_id", "property_id", "listing_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["workspace_id", "property_id", "id"]
+          },
+        ]
+      }
       listing_posts: {
         Row: {
           channel: string
           id: string
           listing_id: string
+          notes: string | null
           post_url: string | null
           posted_at: string
           workspace_id: string
@@ -123,6 +167,7 @@ export type Database = {
           channel: string
           id?: string
           listing_id: string
+          notes?: string | null
           post_url?: string | null
           posted_at?: string
           workspace_id?: string
@@ -131,6 +176,7 @@ export type Database = {
           channel?: string
           id?: string
           listing_id?: string
+          notes?: string | null
           post_url?: string | null
           posted_at?: string
           workspace_id?: string
@@ -380,6 +426,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      relpos_save_website_post: {
+        Args: {
+          target_property: string
+          target_listing: string
+          website_channel: string
+          website_post_url: string
+          website_notes: string | null
+        }
+        Returns: undefined
+      }
+      relpos_property_channels: { Args: { target_property: string }; Returns: { channel: string }[] }
+      relpos_lead_channels: { Args: Record<PropertyKey, never>; Returns: { channel: string; lead_count: number }[] }
       relms_workspace: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
@@ -390,6 +448,10 @@ export type Database = {
         | "reserved"
         | "sold"
         | "rented"
+        | "pending_post"
+        | "posted"
+        | "has_leads"
+        | "closed"
         | "withdrawn"
     }
     CompositeTypes: {
@@ -525,6 +587,10 @@ export const Constants = {
         "reserved",
         "sold",
         "rented",
+        "pending_post",
+        "posted",
+        "has_leads",
+        "closed",
         "withdrawn",
       ],
     },

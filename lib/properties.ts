@@ -1,10 +1,24 @@
 import { z } from 'zod'
 import type { Database, Tables } from './supabase/database.types'
 
+export const workflowStatuses = {
+  pending_post: 'รอลงประกาศ',
+  posted: 'ลงประกาศแล้ว',
+  has_leads: 'มีผู้สนใจ',
+  closed: 'ปิดงาน',
+  withdrawn: 'ถอนประกาศ',
+}
+
 export const statuses = {
+  ...workflowStatuses,
   available: 'ว่าง', selling: 'กำลังขาย', renting: 'กำลังให้เช่า',
-  reserved: 'จอง', sold: 'ขายแล้ว', rented: 'ให้เช่าแล้ว', withdrawn: 'ถอนประกาศ',
+  reserved: 'จอง', sold: 'ขายแล้ว', rented: 'ให้เช่าแล้ว',
 } satisfies Record<Database['public']['Enums']['property_status'], string>
+export const postingChannels = ['Facebook Page', 'Facebook Group', 'LINE OA', 'Website', 'อื่น ๆ'] as const
+export const leadChannels = [...postingChannels, 'โทรศัพท์', 'แนะนำต่อ'] as const
+export const leadStatuses = { new: 'ใหม่', contacted: 'ติดต่อแล้ว', viewing: 'นัดชมทรัพย์', closed: 'ปิดเคส' }
+export const leadStatusSchema = z.enum(['new', 'contacted', 'viewing', 'closed'])
+
 export const outcomes = {
   connected: 'ติดต่อได้', no_answer: 'ไม่รับสาย', wrong_number: 'เบอร์ผิด',
   still_available: 'ยังว่าง', sold: 'ขายแล้ว', rented: 'ให้เช่าแล้ว',

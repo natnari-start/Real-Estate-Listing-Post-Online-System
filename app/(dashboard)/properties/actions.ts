@@ -4,8 +4,9 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import type { State } from '@/components/form'
+import { postingWebsites, type PostingWebsiteId } from '@/lib/posting-websites'
 import { authenticated } from '@/lib/supabase/server'
-import { outcomes, propertySchema, statuses } from '@/lib/properties'
+import { leadChannels, leadStatusSchema, outcomes, postingChannels, propertySchema, statuses, workflowStatuses } from '@/lib/properties'
 
 const failure = { message: 'บันทึกไม่สำเร็จ กรุณาตรวจข้อมูลและสิทธิ์แล้วลองอีกครั้ง' }
 const field = (data: FormData, key: string) => String(data.get(key) ?? '').trim()
@@ -51,7 +52,7 @@ export async function logCall(id: string, _: State, data: FormData): Promise<Sta
   const status = field(data, 'property_status')
   const next = field(data, 'next_followup_at')
   const followup = next ? z.iso.datetime({ offset: true }).safeParse(next + ':00+07:00') : null
-  if (!Object.hasOwn(outcomes, result) || (status && !Object.hasOwn(statuses, status)) || (followup && !followup.success)) {
+  if (!Object.hasOwn(outcomes, result) || (status && !Object.hasOwn(workflowStatuses, status)) || (followup && !followup.success)) {
     return { message: 'ตรวจผลการโทร สถานะ และวันติดตาม' }
   }
   const { error } = await db.from('call_logs').insert({
@@ -95,12 +96,69 @@ export async function finishTask(task: string, id: string): Promise<void> {
 export async function recordPost(id: string, listing: string, _: State, data: FormData): Promise<State> {
   const db = await authenticated()
   const url = z.httpUrl().safeParse(field(data, 'post_url'))
-  const channel = field(data, 'channel')
-  if (!url.success || !channel) return { message: 'ระบุช่องทางและลิงก์โพสต์ที่ถูกต้อง' }
+  const channel = z.enum(postingChannels).safeParse(field(data, 'channel'))
+  if (!url.success || !channel.success) return { message: 'ระบุช่องทางและลิงก์โพสต์ที่ถูกต้อง' }
   const { data: exists, error: lookupError } = await db.from('listings').select('id').eq('property_id', id).eq('id', listing).maybeSingle()
   if (lookupError || !exists) return failure
-  const { error } = await db.from('listing_posts').insert({listing_id: listing, channel, post_url: url.data})
+  const { error } = await db.from('listing_posts').insert({listing_id: listing, channel: channel.data, post_url: url.data})
   if (error) return failure
   revalidatePath('/properties/' + id)
-  return { message: 'บันทึกลิงก์โพสต์แล้ว' }
+  revalidatePath('/properties')
+  revalidatePath('/dashboard')
+  return { message: 'บันทึกช่องทางที่ลงประกาศแล้ว' }
+}
+
+export async function addLead(id: string, _: State, data: FormData): Promise<State> {
+  const parsed = z.object({
+    property_id: z.uuid(),
+    listing_id: z.uuid().nullable(),
+    full_name: z.string().min(1).max(200),
+    phone: z.string().max(40).regex(/^\+?[0-9 ().-]+$/)
+      .refine((value) => /^\d{7,15}$/.test(value.replace(/\D/g, ''))),
+    source_channel: z.enum(leadChannels),
+    status: leadStatusSchema,
+    notes: z.string().max(4000).nullable(),
+  }).safeParse({
+    property_id: id,
+    listing_id: field(data, 'listing_id') || null,
+    full_name: field(data, 'full_name'),
+    phone: field(data, 'phone'),
+    source_channel: field(data, 'source_channel'),
+    status: field(data, 'status'),
+    notes: field(data, 'notes') || null,
+  })
+  if (!parsed.success) return { message: 'กรุณาตรวจชื่อ เบอร์โทร ช่องทาง และข้อมูลผู้สนใจ' }
+
+  const db = await authenticated()
+  const { error } = await db.from('leads').insert(parsed.data)
+  if (error) return failure
+  revalidatePath('/properties/' + id)
+  revalidatePath('/properties')
+  revalidatePath('/dashboard')
+  return { message: 'บันทึกผู้สนใจแล้ว' }
+}
+
+export async function saveWebsitePost(
+  propertyId: string, listingId: string, websiteId: PostingWebsiteId, _: State, data: FormData,
+): Promise<State> {
+  const postUrl = z.httpUrl().max(2048).safeParse(field(data, 'post_url'))
+  const notes = z.string().max(4000).safeParse(field(data, 'notes'))
+  if (!postUrl.success || !notes.success || !Object.hasOwn(postingWebsites, websiteId)) {
+    return { message: 'กรุณาระบุลิงก์โพสต์ที่ถูกต้องและหมายเหตุไม่เกิน 4,000 ตัวอักษร' }
+  }
+
+  const db = await authenticated()
+  const { error } = await db.rpc('relpos_save_website_post', {
+    target_property: propertyId,
+    target_listing: listingId,
+    website_channel: postingWebsites[websiteId].name,
+    website_post_url: postUrl.data,
+    website_notes: notes.data || null,
+  })
+  if (error) return failure
+
+  revalidatePath('/properties/' + propertyId)
+  revalidatePath('/properties')
+  revalidatePath('/dashboard')
+  return { message: 'บันทึกข้อมูลการลงประกาศแล้ว' }
 }
