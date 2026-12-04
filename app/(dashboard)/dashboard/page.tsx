@@ -19,7 +19,7 @@ export default async function Dashboard() {
   return <div className="grid gap-5">
     <RealtimeRefresh />
     <h1 className="text-2xl font-bold">ภาพรวมงาน</h1>
-    <Link href="/calls" className="font-semibold text-teal-800">เปิดรายการต้องโทรวันนี้</Link>
+    <Link href="/posting-today" className="font-semibold text-teal-800">เปิดรายการลงประกาศวันนี้</Link>
     <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {labels.map((label,i) => <div key={label} className="rounded-xl border border-slate-200 bg-white p-5"><dt>{label}</dt><dd className="mt-2 text-3xl font-bold">{results[i].count ?? 0}</dd></div>)}
       <div className="rounded-xl border border-slate-200 bg-white p-5">
