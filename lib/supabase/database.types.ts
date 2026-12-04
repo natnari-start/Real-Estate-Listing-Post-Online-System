@@ -432,8 +432,12 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: { site_id: string; registration_status: RegistrationStatus; username: string | null; has_password: boolean }[]
       }
+      relpos_list_website_accounts_v2: {
+        Args: Record<PropertyKey, never>
+        Returns: { site_id: string; registration_status: RegistrationStatus; username: string | null; phone: string | null; has_password: boolean }[]
+      }
       relpos_save_website_account: {
-        Args: { target_site: string; new_status: RegistrationStatus; new_username: string; new_password: string | null; clear_password: boolean }
+        Args: { target_site: string; new_status: RegistrationStatus; new_username: string; new_password: string | null; clear_password: boolean; new_phone?: string | null }
         Returns: undefined
       }
       relpos_reveal_website_password: { Args: { target_site: string }; Returns: string | null }

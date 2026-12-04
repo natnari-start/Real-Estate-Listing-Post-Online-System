@@ -14,7 +14,7 @@ const statusStyle: Record<RegistrationStatus, string> = {
 
 export default async function WebsiteRegister() {
   const db = await authenticated()
-  const { data, error } = await db.rpc('relpos_list_website_accounts')
+  const { data, error } = await db.rpc('relpos_list_website_accounts_v2')
   if (error) throw new Error('Unable to read website registration')
   const registrations = new Map(data.map(account => [account.site_id, account]))
   return <div className="grid gap-5">
@@ -35,6 +35,7 @@ export default async function WebsiteRegister() {
           <a href={site.postingLink.url} target="_blank" rel="noopener noreferrer" className="w-fit text-sm text-teal-800 underline">{site.postingLink.label}</a>
           <div className="grid gap-2 border-t border-emerald-900/10 pt-3">
             <p className="break-all text-sm"><strong>ชื่อผู้ใช้</strong> {account?.username || 'ยังไม่ได้บันทึก'}</p>
+            <p className="break-all text-sm"><strong>เบอร์โทรศัพท์ที่ใช้สมัคร</strong> {account?.phone || 'ยังไม่ได้บันทึก'}</p>
             {account?.has_password ? <PasswordReveal siteId={id} /> : <p className="text-sm text-slate-600">ยังไม่ได้บันทึกรหัสผ่าน</p>}
           </div>
           <details>
@@ -47,6 +48,10 @@ export default async function WebsiteRegister() {
                   </select>
                 </label>
                 <label>ชื่อผู้ใช้หรืออีเมล<input name="username" defaultValue={account?.username ?? ''} maxLength={254} autoComplete="off" /></label>
+                <label>เบอร์โทรศัพท์ที่ใช้สมัคร
+                  <input type="tel" name="phone" defaultValue={account?.phone ?? ''} maxLength={40}
+                    autoComplete="off" placeholder="เช่น 081-234-5678 หรือ +66 81 234 5678" />
+                </label>
                 <label>{account?.has_password ? 'รหัสผ่านใหม่ (เว้นว่างเพื่อใช้รหัสเดิม)' : 'รหัสผ่าน'}
                   <input type="password" name="site_password" maxLength={1024} autoComplete="new-password" />
                 </label>
