@@ -104,6 +104,7 @@ export async function recordPost(id: string, listing: string, _: State, data: Fo
   if (error) return failure
   revalidatePath('/properties/' + id)
   revalidatePath('/properties')
+  revalidatePath('/posting-history')
   revalidatePath('/dashboard')
   return { message: 'บันทึกช่องทางที่ลงประกาศแล้ว' }
 }
@@ -159,6 +160,7 @@ export async function saveWebsitePost(
 
   revalidatePath('/properties/' + propertyId)
   revalidatePath('/properties')
+  revalidatePath('/posting-history')
   revalidatePath('/dashboard')
   return { message: 'บันทึกข้อมูลการลงประกาศแล้ว' }
 }

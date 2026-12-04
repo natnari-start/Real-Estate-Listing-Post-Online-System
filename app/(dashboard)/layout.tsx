@@ -4,7 +4,12 @@ import { authenticated } from '@/lib/supabase/server'
 import { logout } from '@/app/login/actions'
 import { Button } from '@/components/ui/button'
 
-const links = [['/dashboard', 'ภาพรวม'], ['/properties', 'ทะเบียนทรัพย์'], ['/posting-today', 'ลงประกาศวันนี้']]
+const links = [
+  ['/dashboard', 'ภาพรวม'],
+  ['/properties', 'ทะเบียนทรัพย์'],
+  ['/posting-today', 'ลงประกาศวันนี้'],
+  ['/posting-history', 'ประวัติการลงประกาศ'],
+]
 
 export const dynamic = "force-dynamic"
 
