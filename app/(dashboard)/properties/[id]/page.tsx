@@ -10,7 +10,7 @@ import { addActivity, addLead, finishTask, logCall, recordPost, removeProperty }
 import { PropertyForm } from '../property-form'
 import { PostingTab } from './posting-tab'
 
-const panel = 'rounded-xl border border-slate-200 bg-white p-5 space-y-4'
+const panel = 'rounded-2xl border border-emerald-900/12 bg-white p-5 shadow-sm space-y-4'
 const currency = new Intl.NumberFormat('th-TH')
 
 export default async function PropertyDetail({ params, searchParams }: {
@@ -55,25 +55,25 @@ export default async function PropertyDetail({ params, searchParams }: {
     : ''
   return <div className="grid gap-5">
     <Link href="/properties" className="text-teal-800">กลับไปทะเบียนทรัพย์</Link>
-    <header className={panel}>
-      <h1 className="text-2xl font-bold">{property.title}</h1>
+    <header className={panel + " border-t-4 border-t-emerald-700 sm:p-7"}>
+      <h1 className="break-words text-3xl font-bold">{property.title}</h1>
       <p>{property.property_type} · {statuses[property.status]} · นัดถัดไป {displayDate(property.next_followup_at)}</p>
       <p>ราคาขาย {property.price_sale === null ? '—' : currency.format(property.price_sale) + ' บาท'} · ค่าเช่า {property.price_rent === null ? '—' : currency.format(property.price_rent) + ' บาท/เดือน'}</p>
       <p>{channels.data.length ? 'ช่องทางที่ลงแล้ว · ' + channels.data.map(({ channel }) => channel).join(' · ') : 'ยังไม่มีช่องทางที่ลงประกาศ'}</p>
       {owner.data && <p>เจ้าของ {owner.data.full_name} · โทร {owner.data.phone ?? '—'} · LINE {owner.data.line_id ?? '—'}</p>}
       {property.media_urls?.split(/\s+/).filter(url => z.httpUrl().safeParse(url).success).map((url,i) => <a key={i} href={url} className="mr-4 inline-block text-teal-800 underline">สื่อ {i + 1}</a>)}
     </header>
-    <nav aria-label="ข้อมูลทรัพย์" className="flex flex-wrap gap-2 border-b border-slate-200">
+    <nav aria-label="ข้อมูลทรัพย์" className="flex flex-wrap gap-1 rounded-2xl border border-emerald-900/12 bg-white p-1.5">
       <Link href={'/properties/' + id} aria-current={!showInterestedCustomers && !showPosting ? 'page' : undefined}
-        className="rounded-t-md px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-white aria-[current=page]:bg-white aria-[current=page]:text-teal-800">
+        className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-emerald-50 aria-[current=page]:bg-emerald-100 aria-[current=page]:text-emerald-950">
         รายละเอียดทรัพย์
       </Link>
       <Link href={postingHref} aria-current={showPosting ? 'page' : undefined}
-        className="rounded-t-md px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-white aria-[current=page]:bg-white aria-[current=page]:text-teal-800">
+        className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-emerald-50 aria-[current=page]:bg-emerald-100 aria-[current=page]:text-emerald-950">
         ลงประกาศทรัพย์
       </Link>
       <Link href={leadHref} aria-current={showInterestedCustomers ? 'page' : undefined}
-        className="rounded-t-md px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-white aria-[current=page]:bg-white aria-[current=page]:text-teal-800">
+        className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-emerald-50 aria-[current=page]:bg-emerald-100 aria-[current=page]:text-emerald-950">
         ข้อมูลลูกค้าสนใจประกาศนี้
       </Link>
     </nav>

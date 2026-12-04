@@ -17,9 +17,9 @@ export default async function PostingHistory({ searchParams }: { searchParams: P
   if (error) throw new Error('Unable to read posting history')
 
   return <div className="grid gap-4">
-    <h1 className="text-2xl font-bold">ประวัติการลงประกาศ</h1>
+    <h1 className="text-3xl font-bold">ประวัติการลงประกาศ</h1>
     <p>โพสต์ที่บันทึกแล้ว {count ?? 0} รายการ เรียงจากล่าสุด</p>
-    <ul className="divide-y divide-slate-200 rounded-lg bg-white">
+    <ul className="divide-y divide-emerald-900/10 rounded-2xl border border-emerald-900/12 bg-white shadow-sm">
       {data.map(post => {
         const listing = post.listings
         const property = listing.properties

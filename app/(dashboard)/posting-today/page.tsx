@@ -18,9 +18,9 @@ export default async function PostingToday({ searchParams }: { searchParams: Pro
 
   return <div className="grid gap-4">
     <RealtimeRefresh />
-    <h1 className="text-2xl font-bold">ลงประกาศวันนี้</h1>
+    <h1 className="text-3xl font-bold">ลงประกาศวันนี้</h1>
     <p>ทรัพย์ที่รอลงประกาศ {count ?? 0} รายการ เรียงจากรายการที่บันทึกก่อน</p>
-    <ul className="divide-y divide-slate-200 rounded-lg bg-white">
+    <ul className="divide-y divide-emerald-900/10 rounded-2xl border border-emerald-900/12 bg-white shadow-sm">
       {data.map(property => <li key={property.id} className="flex flex-wrap items-center justify-between gap-2 p-4">
         <div><p className="font-semibold">{property.title}</p><p className="text-sm text-slate-600">{property.property_type}</p></div>
         <Link className="font-semibold text-teal-800 underline" href={'/properties/' + property.id + '?tab=posting'}

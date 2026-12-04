@@ -1,9 +1,21 @@
 @import "tailwindcss";
 
-body { background: #f5f7fa; color: #14263a; }
+body {
+  background: #f5f7f3;
+  color: #172c27;
+  font-family: system-ui, "Leelawadee UI", "Thonburi", sans-serif;
+}
 label { display: grid; gap: .35rem; font-weight: 500; }
 input:not([type=hidden]), select, textarea {
-  width: 100%; min-width: 0; border: 1px solid #aebdcc; border-radius: .45rem;
-  background: white; padding: .55rem .7rem;
+  width: 100%; min-width: 0; border: 1px solid #acbdb4; border-radius: .65rem;
+  background: white; padding: .6rem .8rem;
 }
-a:focus-visible, button:focus-visible { outline: 2px solid #087b73; outline-offset: 3px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  border-color: #17705a;
+  outline: 2px solid #17705a;
+  outline-offset: 1px;
+}
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid #087b73;
+  outline-offset: 3px;
+}
