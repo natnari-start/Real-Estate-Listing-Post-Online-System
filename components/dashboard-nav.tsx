@@ -8,6 +8,7 @@ const links = [
   ['/properties', 'ทะเบียนทรัพย์'],
   ['/posting-today', 'ลงประกาศวันนี้'],
   ['/posting-history', 'ประวัติการลงประกาศ'],
+  ['/posting-websites', 'ทะเบียนเว็บไซต์ลงประกาศ'],
 ] as const
 
 export function DashboardNav() {

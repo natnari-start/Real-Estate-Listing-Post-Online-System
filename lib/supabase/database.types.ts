@@ -1,3 +1,5 @@
+import type { RegistrationStatus } from '../website-accounts'
+
 export type Json =
   | string
   | number
@@ -426,6 +428,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      relpos_list_website_accounts: {
+        Args: Record<PropertyKey, never>
+        Returns: { site_id: string; registration_status: RegistrationStatus; username: string | null; has_password: boolean }[]
+      }
+      relpos_save_website_account: {
+        Args: { target_site: string; new_status: RegistrationStatus; new_username: string; new_password: string | null; clear_password: boolean }
+        Returns: undefined
+      }
+      relpos_reveal_website_password: { Args: { target_site: string }; Returns: string | null }
       relpos_save_website_post: {
         Args: {
           target_property: string
