@@ -3,7 +3,7 @@ import { authenticated } from '@/lib/supabase/server'
 import { statuses } from '@/lib/properties'
 import { ActionForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
-import { addOwner } from './actions'
+import { addOwner, removeProperty } from './actions'
 
 export default async function Properties({ searchParams }: { searchParams: Promise<{ page?: string; status?: string }> }) {
   const { page, status } = await searchParams
@@ -18,7 +18,20 @@ export default async function Properties({ searchParams }: { searchParams: Promi
     <header className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl font-bold">ทะเบียนทรัพย์</h1><Button asChild><Link href="/properties/new">เพิ่มทรัพย์</Link></Button></header>
     <form className="flex items-end gap-3"><label>สถานะ<select name="status" defaultValue={status ?? ''}><option value="">ทั้งหมด</option>{Object.entries(statuses).map(([key,label]) => <option key={key} value={key}>{label}</option>)}</select></label><Button variant="outline">กรอง</Button></form>
     <ul className="divide-y divide-slate-200 rounded-lg bg-white">
-      {data.map((property) => <li key={property.id} className="p-4"><Link href={'/properties/' + property.id} className="font-semibold text-teal-800">{property.title}</Link><p>{property.property_type} · {property.province ?? 'ไม่ระบุจังหวัด'} · {statuses[property.status]}</p></li>)}
+      {data.map((property) => <li key={property.id} className="space-y-3 p-4">
+        <Link href={'/properties/' + property.id} className="font-semibold text-teal-800">{property.title}</Link>
+        <p>{property.property_type} · {property.province ?? 'ไม่ระบุจังหวัด'} · {statuses[property.status]}</p>
+        <details>
+          <summary className="cursor-pointer text-sm font-medium text-red-800">ลบทรัพย์</summary>
+          <div className="mt-3 max-w-md rounded-md border border-red-200 p-3">
+            <ActionForm action={removeProperty.bind(null, property.id)} label="ยืนยันลบทรัพย์" danger>
+              <p>การลบ «{property.title}» จะลบประวัติการโทร ประกาศ โพสต์ งาน และการประสานงานของทรัพย์นี้ด้วย</p>
+              <p>หากมีรูปที่อัปโหลด ให้ลบรูปจากหน้ารายละเอียดทรัพย์ก่อน</p>
+              <label>พิมพ์ yes เพื่อยืนยัน<input name="confirm" pattern="yes" required /></label>
+            </ActionForm>
+          </div>
+        </details>
+      </li>)}
       {!data.length && <li className="p-4">ไม่พบทรัพย์ในรายการนี้</li>}
     </ul>
     <div className="flex gap-4">
