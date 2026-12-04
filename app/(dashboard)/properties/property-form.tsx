@@ -33,7 +33,8 @@ export async function PropertyForm({ property }: { property?: Property }) {
       <label>สถานะ<select name="status" defaultValue={property?.status ?? 'available'}>{Object.entries(statuses).map(([key,label]) => <option key={key} value={key}>{label}</option>)}</select></label>
     </>)}
     {section('ราคาและเงื่อนไข', [['price_sale','ราคาขาย (บาท)','number'],['price_rent','ค่าเช่า (บาท/เดือน)','number'],['terms','เงื่อนไข','textarea']])}
-    {section('ขนาดและรายละเอียด', [['area_sqm','พื้นที่ใช้สอย (ตร.ม.)','number'],['land_area_sqwa','พื้นที่ดิน (ตร.ว.)','number'],['bedrooms','ห้องนอน','integer'],['bathrooms','ห้องน้ำ','integer'],['parking','ที่จอดรถ','integer'],['age_years','อายุทรัพย์ (ปี)','integer']])}
+    {section('ขนาดและรายละเอียด', [['area_sqm','พื้นที่ใช้สอย (ตร.ม.)','number'],['land_area_sqwa','พื้นที่ดิน (ตร.ว.)','number'],['bedrooms','ห้องนอน','integer'],['bathrooms','ห้องน้ำ','integer'],['parking','ที่จอดรถ','integer'],['age_years','อายุทรัพย์ (ปี)','integer'],
+      ['appliances','รายการเครื่องใช้ไฟฟ้า','textarea'], ['furniture','รายการเฟอร์นิเจอร์','textarea']])}
     {section('สิ่งอำนวยความสะดวกและจุดเด่น', [['facilities','สิ่งอำนวยความสะดวก','textarea'],['highlights','จุดเด่น','textarea']])}
     {section('ทำเลและการเดินทาง', [['transport','เส้นทางและจุดอ้างอิง','textarea']])}
     {section('รูปภาพและสื่อ', [['media_urls','ลิงก์ HTTP(S) หนึ่งรายการต่อบรรทัด','textarea']])}

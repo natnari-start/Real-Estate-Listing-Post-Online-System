@@ -24,6 +24,7 @@ export const propertySchema = z.object({
   price_sale: optionalNumber, price_rent: optionalNumber, terms: optionalText,
   area_sqm: optionalNumber, land_area_sqwa: optionalNumber, bedrooms: optionalInteger,
   bathrooms: optionalInteger, parking: optionalInteger, age_years: optionalInteger,
+  appliances: optionalText, furniture: optionalText,
   facilities: optionalText, highlights: optionalText, transport: optionalText,
   media_urls: optionalText.refine((value) => !value || value.split(/\s+/).every((url) => z.httpUrl().safeParse(url).success)),
   document_status: optionalText, viewing_instructions: optionalText,

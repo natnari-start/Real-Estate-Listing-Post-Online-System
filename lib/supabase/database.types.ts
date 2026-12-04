@@ -235,6 +235,7 @@ export type Database = {
         Row: {
           address: string | null
           age_years: number | null
+          appliances: string | null
           area_sqm: number | null
           bathrooms: number | null
           bedrooms: number | null
@@ -243,6 +244,7 @@ export type Database = {
           district: string | null
           document_status: string | null
           facilities: string | null
+          furniture: string | null
           highlights: string | null
           id: string
           land_area_sqwa: number | null
@@ -266,6 +268,7 @@ export type Database = {
         Insert: {
           address?: string | null
           age_years?: number | null
+          appliances?: string | null
           area_sqm?: number | null
           bathrooms?: number | null
           bedrooms?: number | null
@@ -274,6 +277,7 @@ export type Database = {
           district?: string | null
           document_status?: string | null
           facilities?: string | null
+          furniture?: string | null
           highlights?: string | null
           id?: string
           land_area_sqwa?: number | null
@@ -296,6 +300,7 @@ export type Database = {
         Update: {
           address?: string | null
           age_years?: number | null
+          appliances?: string | null
           area_sqm?: number | null
           bathrooms?: number | null
           bedrooms?: number | null
@@ -304,6 +309,7 @@ export type Database = {
           district?: string | null
           document_status?: string | null
           facilities?: string | null
+          furniture?: string | null
           highlights?: string | null
           id?: string
           land_area_sqwa?: number | null
