@@ -53,11 +53,6 @@ export const propertySchema = z.object({
   document_status: optionalText, viewing_instructions: optionalText,
 })
 
-export function bangkokToday() {
-  const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Bangkok' }).format(new Date())
-  const start = new Date(date + 'T00:00:00+07:00')
-  return { start: start.toISOString(), end: new Date(start.getTime() + 86_400_000).toISOString() }
-}
 export function displayDate(value: string | null) {
   return value ? new Intl.DateTimeFormat('th-TH', {
     dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok',

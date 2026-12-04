@@ -62,7 +62,7 @@ export async function logCall(id: string, _: State, data: FormData): Promise<Sta
   })
   if (error) return failure
   revalidatePath('/properties/' + id)
-  revalidatePath('/calls')
+  revalidatePath('/posting-today')
   revalidatePath('/dashboard')
   return { message: 'บันทึกการโทรและวันติดตามแล้ว' }
 }

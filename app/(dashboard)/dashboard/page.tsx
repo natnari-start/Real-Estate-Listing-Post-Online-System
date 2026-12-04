@@ -1,21 +1,19 @@
 import { RealtimeRefresh } from '@/components/realtime-refresh'
 import Link from 'next/link'
 import { authenticated } from '@/lib/supabase/server'
-import { bangkokToday, workflowStatuses } from '@/lib/properties'
+import { workflowStatuses } from '@/lib/properties'
 
 export default async function Dashboard() {
   const db = await authenticated()
-  const { start, end } = bangkokToday()
   const [channels, ...results] = await Promise.all([
     db.rpc('relpos_lead_channels'),
     ...Object.keys(workflowStatuses).map((status) => db.from('properties').select('id',{count:'exact',head:true}).eq('status', status as keyof typeof workflowStatuses)),
     db.from('listings').select('id,listing_posts!inner(id)', {count:'exact',head:true}),
     db.from('leads').select('id', {count:'exact',head:true}),
     db.from('tasks').select('id',{count:'exact',head:true}).in('status',['pending','in_progress']),
-    db.from('call_logs').select('id',{count:'exact',head:true}).gte('called_at',start).lt('called_at',end),
   ])
   if (channels.error || results.some(({error}) => error)) throw new Error('Unable to read metrics')
-  const labels = [...Object.values(workflowStatuses), 'ประกาศที่ลงอย่างน้อยหนึ่งช่องทาง', 'ผู้สนใจทั้งหมด', 'งานค้าง', 'การโทรวันนี้']
+  const labels = [...Object.values(workflowStatuses), 'ประกาศที่ลงอย่างน้อยหนึ่งช่องทาง', 'ผู้สนใจทั้งหมด', 'งานค้าง']
   return <div className="grid gap-5">
     <RealtimeRefresh />
     <h1 className="text-2xl font-bold">ภาพรวมงาน</h1>

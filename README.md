@@ -30,9 +30,9 @@ npm run dev
 | `app/login/`, `app/auth/confirm/` | สมัคร เข้าสู่ระบบ ออกจากระบบ และยืนยันอีเมล |
 | `proxy.ts`, `lib/supabase/` | Supabase clients, session refresh, auth guard และ TypeScript types จาก schema |
 | `app/(dashboard)/layout.tsx` | Sidebar และ protected layout |
-| `app/(dashboard)/dashboard/page.tsx` | แสดงจำนวนทรัพย์ตามสถานะ งานค้าง และการโทรวันนี้ |
+| `app/(dashboard)/dashboard/page.tsx` | แสดงจำนวนทรัพย์ตามสถานะ ประกาศ ผู้สนใจ และงานค้าง |
 | `app/(dashboard)/properties/` | ทะเบียนทรัพย์ ฟอร์ม 8 หมวด CRUD และหน้ารวมประวัติ |
-| `app/(dashboard)/calls/page.tsx` | งานโทรถึงกำหนดวันนี้และเลยกำหนด ตามเวลาไทย |
+| `app/(dashboard)/posting-today/page.tsx` | คิวทรัพย์ที่รอลงประกาศ |
 | `components/`, `components/ui/` | ฟอร์มพร้อมสถานะรอ, Realtime refresh, Storage UI และปุ่มแนวทาง shadcn/ui |
 | `supabase/migrations/` | SQL schema, constraints, RLS, trigger, bucket และ Realtime publication |
 
@@ -41,7 +41,7 @@ npm run dev
 1. สมัครและยืนยันอีเมล จากนั้นเข้าสู่ระบบ
 2. เปิดทะเบียนทรัพย์ เพิ่มเจ้าของ แล้วเพิ่มทรัพย์ตัวอย่างและเลือกเจ้าของจากรายการ
 3. เปิดรายละเอียดทรัพย์ บันทึกผลการโทรด้วยสถานะจอง และกำหนดวันโทรใหม่ ระบบบันทึกประวัติและปรับสถานะกับวันนัดในธุรกรรมเดียว
-4. ตรวจจำนวนทรัพย์ใน Dashboard และรายการต้องโทรวันนี้ จากนั้นทดลองบันทึกร่างประกาศ ลิงก์ที่โพสต์เอง และการประสานงานจากหน้าทรัพย์
+4. ตรวจจำนวนทรัพย์ใน Dashboard และรายการลงประกาศวันนี้ จากนั้นทดลองบันทึกร่างประกาศ ลิงก์ที่โพสต์เอง และการประสานงานจากหน้าทรัพย์
 5. ทดลองด้วยบัญชีอีกบัญชี ซึ่งควรเห็นเพียงข้อมูลใน workspace ของตน
 
 ### สิทธิ์และการเตรียมใช้งานทีม
