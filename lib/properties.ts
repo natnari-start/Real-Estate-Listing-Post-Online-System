@@ -14,6 +14,15 @@ export type Property = Tables<'properties'>
 
 const optionalText = z.string().trim().max(4000).transform((value) => value || null)
 const optionalNumber = z.union([z.literal('').transform(() => null), z.coerce.number().finite().nonnegative()])
+function optionalPrice(powerOfTen: number) {
+  return z.union([
+    z.literal('').transform(() => null),
+    z.string()
+      .regex(/^(?:(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]*)?|\.[0-9]+)$/)
+      .transform((value) => Number(value.replaceAll(',', '') + 'e' + powerOfTen))
+      .pipe(z.number().finite().nonnegative()),
+  ])
+}
 const optionalInteger = z.union([z.literal('').transform(() => null), z.coerce.number().int().min(0).max(2147483647)])
 export const propertySchema = z.object({
   title: z.string().trim().min(1).max(200), property_type: z.string().trim().min(1).max(100),
@@ -21,7 +30,7 @@ export const propertySchema = z.object({
   condition: z.enum(['', 'new', 'resale']).transform((value) => value || null),
   owner_id: z.union([z.literal('').transform(() => null), z.uuid()]),
   project_name: optionalText, address: optionalText, province: optionalText, district: optionalText,
-  price_sale: optionalNumber, price_rent: optionalNumber, terms: optionalText,
+  price_sale: optionalPrice(6), price_rent: optionalPrice(0), terms: optionalText,
   area_sqm: optionalNumber, land_area_sqwa: optionalNumber, bedrooms: optionalInteger,
   bathrooms: optionalInteger, parking: optionalInteger, age_years: optionalInteger,
   appliances: optionalText, furniture: optionalText,

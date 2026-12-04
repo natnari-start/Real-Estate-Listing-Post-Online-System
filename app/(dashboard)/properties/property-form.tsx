@@ -1,4 +1,5 @@
 import { ActionForm } from '@/components/form'
+import { PriceInput } from '@/components/price-input'
 import { authenticated } from '@/lib/supabase/server'
 import { statuses, type Property } from '@/lib/properties'
 import { saveProperty } from './actions'
@@ -32,7 +33,11 @@ export async function PropertyForm({ property }: { property?: Property }) {
       <label>สภาพทรัพย์<select name="condition" defaultValue={property?.condition ?? ''}><option value="">ไม่ระบุ</option><option value="new">มือหนึ่ง</option><option value="resale">มือสอง</option></select></label>
       <label>สถานะ<select name="status" defaultValue={property?.status ?? 'available'}>{Object.entries(statuses).map(([key,label]) => <option key={key} value={key}>{label}</option>)}</select></label>
     </>)}
-    {section('ราคาและเงื่อนไข', [['price_sale','ราคาขาย (บาท)','number'],['price_rent','ค่าเช่า (บาท/เดือน)','number'],['terms','เงื่อนไข','textarea']])}
+    {section('ราคาและเงื่อนไข', [], <>
+      <label>ราคาขาย (ล้านบาท)<PriceInput name="price_sale" value={property?.price_sale} placeholder="เช่น 3.25" /></label>
+      <label>ค่าเช่า (บาท/เดือน)<PriceInput name="price_rent" value={property?.price_rent} placeholder="เช่น 15,000" /></label>
+      {fields([['terms','เงื่อนไข','textarea']])}
+    </>)}
     {section('ขนาดและรายละเอียด', [['area_sqm','พื้นที่ใช้สอย (ตร.ม.)','number'],['land_area_sqwa','พื้นที่ดิน (ตร.ว.)','number'],['bedrooms','ห้องนอน','integer'],['bathrooms','ห้องน้ำ','integer'],['parking','ที่จอดรถ','integer'],['age_years','อายุทรัพย์ (ปี)','integer'],
       ['appliances','รายการเครื่องใช้ไฟฟ้า','textarea'], ['furniture','รายการเฟอร์นิเจอร์','textarea']])}
     {section('สิ่งอำนวยความสะดวกและจุดเด่น', [['facilities','สิ่งอำนวยความสะดวก','textarea'],['highlights','จุดเด่น','textarea']])}
