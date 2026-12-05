@@ -3,6 +3,8 @@ import { Button } from '@/components/ui/button'
 
 const responderUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSeinsWWWTIVt-8Pp_Ft_uzZLs0Vj9iSsh1IgGYRGqBgBl9-RA/viewform'
 
+const responsesUrl = 'https://docs.google.com/forms/d/1Q3h9q6jmCqhMwS45ZSls8iSjC5JDCF-tIrJbqvL-TMY/edit#responses'
+
 export default function NewProperty() {
   return (
     <section className="mx-auto max-w-2xl rounded-2xl border border-emerald-900/10 bg-white p-6 sm:p-8">
@@ -18,6 +20,11 @@ export default function NewProperty() {
           กรอกข้อมูลทรัพย์ผ่าน Google Forms
         </a>
       </Button>
+      <p className="mt-4 text-sm">
+        <a href={responsesUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-emerald-800 underline">
+          ดูคำตอบใน Google Forms (สำหรับผู้มีสิทธิ์)
+        </a>
+      </p>
     </section>
   )
 }
