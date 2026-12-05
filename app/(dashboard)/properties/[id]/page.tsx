@@ -8,6 +8,7 @@ import { ActionForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
 import { addActivity, addLead, finishTask, logCall, recordPost, removeProperty } from '../actions'
 import { PropertyForm } from '../property-form'
+import { FormResponse } from './form-response'
 import { PostingTab } from './posting-tab'
 import { PropertyAgreement } from './agreement-panel'
 
@@ -123,6 +124,7 @@ export default async function PropertyDetail({ params, searchParams }: {
         {!calls.data.length && <p>ยังไม่มีประวัติการโทร</p>}
       </section>
     </> : <>
+      <FormResponse property={property} />
       <details className={panel}><summary className="cursor-pointer font-semibold">รายละเอียดและแก้ไขข้อมูลทรัพย์</summary><PropertyForm property={property} /></details>
       <PropertyMedia folder={property.workspace_id + "/" + id} />
       <section className={panel}>
