@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { addActivity, addLead, finishTask, logCall, recordPost, removeProperty } from '../actions'
 import { PropertyForm } from '../property-form'
 import { PostingTab } from './posting-tab'
+import { PropertyAgreement } from './agreement-panel'
 
 const panel = 'rounded-2xl border border-emerald-900/12 bg-white p-5 shadow-sm space-y-4'
 const currency = new Intl.NumberFormat('th-TH')
@@ -18,6 +19,7 @@ export default async function PropertyDetail({ params, searchParams }: {
   searchParams: Promise<{ tab?: string; leadPage?: string; listing?: string }>
 }) {
   const [{ id }, { tab, leadPage, listing: selectedListingId }] = await Promise.all([params, searchParams])
+  const showAgreement = tab === 'agreement'
   const showPosting = tab === 'posting'
   const postingHref = '/properties/' + id + '?tab=posting'
   const showInterestedCustomers = tab === 'interested-customers'
@@ -64,7 +66,7 @@ export default async function PropertyDetail({ params, searchParams }: {
       {property.media_urls?.split(/\s+/).filter(url => z.httpUrl().safeParse(url).success).map((url,i) => <a key={i} href={url} className="mr-4 inline-block text-teal-800 underline">สื่อ {i + 1}</a>)}
     </header>
     <nav aria-label="ข้อมูลทรัพย์" className="flex flex-wrap gap-1 rounded-2xl border border-emerald-900/12 bg-white p-1.5">
-      <Link href={'/properties/' + id} aria-current={!showInterestedCustomers && !showPosting ? 'page' : undefined}
+      <Link href={'/properties/' + id} aria-current={!showInterestedCustomers && !showPosting && !showAgreement ? 'page' : undefined}
         className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-emerald-50 aria-[current=page]:bg-emerald-100 aria-[current=page]:text-emerald-950">
         รายละเอียดทรัพย์
       </Link>
@@ -76,8 +78,15 @@ export default async function PropertyDetail({ params, searchParams }: {
         className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-emerald-50 aria-[current=page]:bg-emerald-100 aria-[current=page]:text-emerald-950">
         ข้อมูลลูกค้าสนใจประกาศนี้
       </Link>
+      <Link href={'/properties/' + id + '?tab=agreement'} aria-current={showAgreement ? 'page' : undefined}
+        className="rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-emerald-50 aria-[current=page]:bg-emerald-100 aria-[current=page]:text-emerald-950">
+        ผู้ว่าจ้างและข้อตกลง
+      </Link>
     </nav>
-    {showPosting ? <PostingTab propertyId={id} listings={listings.data} listing={selectedListing} posts={postingRecords?.data ?? []} />
+    {showAgreement ? <section className={panel}>
+      <h2 className="text-xl font-semibold">ผู้ว่าจ้างและข้อตกลง</h2>
+      <PropertyAgreement id={id} rent={property.price_rent} />
+    </section> : showPosting ? <PostingTab propertyId={id} listings={listings.data} listing={selectedListing} posts={postingRecords?.data ?? []} />
     : showInterestedCustomers ? <>
       <section className={panel} id="leads">
         <h2 className="text-xl font-semibold">ผู้สนใจ ({leads.count ?? 0})</h2>

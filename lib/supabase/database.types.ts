@@ -8,6 +8,20 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[]
 
+type AgreementTable<Row, Insert = never, Update = never> = {
+  Row: Row
+  Insert: Insert
+  Update: Update
+  Relationships: []
+}
+
+type EmployerFields = {
+  name: string
+  kind: string
+  contact: string | null
+  active: boolean
+}
+
 export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
@@ -16,6 +30,22 @@ export type Database = {
   }
   public: {
     Tables: {
+      employers: AgreementTable<EmployerFields & { id: string; workspace_id: string; agreement_revision: number }, EmployerFields, EmployerFields>
+      condition_categories: AgreementTable<{ code: string; label: string }>
+      condition_items: AgreementTable<{
+        code: string; category_code: string; label: string; value_kind: string
+        unit: string | null; currency: string | null
+      }>
+      employer_agreements: AgreementTable<{
+        id: string; workspace_id: string; employer_id: string
+        effective_from: string; source_note: string | null
+      }>
+      employer_conditions: AgreementTable<{
+        workspace_id: string; agreement_id: string; item_code: string; value: Json
+      }>
+      property_agreements: AgreementTable<{
+        workspace_id: string; property_id: string; agreement_id: string; accepted_on: string
+      }>
       call_logs: {
         Row: {
           agent_id: string | null
@@ -428,6 +458,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      publish_employer_agreement: {
+        Args: { target_employer: string; starts_on: string; terms: Json; reference_note?: string }
+        Returns: string
+      }
+      assign_property_agreement: {
+        Args: { target_property: string; target_employer: string; received_on: string }
+        Returns: string
+      }
       relpos_list_website_accounts: {
         Args: Record<PropertyKey, never>
         Returns: { site_id: string; registration_status: RegistrationStatus; username: string | null; has_password: boolean }[]

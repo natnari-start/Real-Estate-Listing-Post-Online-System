@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 const links = [
   ['/dashboard', 'ภาพรวม'],
   ['/properties', 'ทะเบียนทรัพย์'],
+  ['/employers', 'ผู้ว่าจ้างและเงื่อนไขการจ้างงาน'],
   ['/posting-today', 'ลงประกาศวันนี้'],
   ['/posting-history', 'ประวัติการลงประกาศ'],
   ['/posting-websites', 'ทะเบียนเว็บไซต์ลงประกาศ'],
