@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import type { State } from '@/components/form'
 import { postingWebsites, type PostingWebsiteId } from '@/lib/posting-websites'
+import { additionalPropertyQuestions, parsePropertyAnswer } from '@/lib/form-property-fields'
 import { authenticated } from '@/lib/supabase/server'
 import { leadChannels, leadStatusSchema, outcomes, postingChannels, propertySchema, statuses, workflowStatuses } from '@/lib/properties'
 
@@ -15,7 +16,19 @@ export async function saveProperty(id: string | null, _: State, data: FormData):
   const db = await authenticated()
   const parsed = propertySchema.safeParse(Object.fromEntries(Object.keys(propertySchema.shape).map((key) => [key, field(data, key)])))
   if (!parsed.success) return { message: 'ตรวจข้อมูลในช่อง: ' + parsed.error.issues.map((issue) => issue.path.join('.')).join(', ') }
-  const operation = id ? db.from('properties').update(parsed.data).eq('id', id) : db.from('properties').insert(parsed.data)
+  const formDetails: Record<string, string | number | null> = {}
+  for (const [key, label, kind] of additionalPropertyQuestions) {
+    try {
+      formDetails[key] = parsePropertyAnswer(field(data, key), Array.isArray(kind) ? 'text' : kind)
+    } catch {
+      return { message: 'ตรวจข้อมูลในช่อง ' + label }
+    }
+  }
+  const hasAdditionalDetails = Object.values(formDetails).some((value) => value !== null)
+  const values = id || hasAdditionalDetails
+    ? { ...parsed.data, form_details: formDetails }
+    : parsed.data
+  const operation = id ? db.from('properties').update(values).eq('id', id) : db.from('properties').insert(values)
   const { data: property, error } = await operation.select('id').single()
   if (error) return failure
   redirect('/properties/' + property.id)

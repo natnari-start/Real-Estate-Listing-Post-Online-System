@@ -46,6 +46,7 @@ export type Database = {
       property_agreements: AgreementTable<{
         workspace_id: string; property_id: string; agreement_id: string; accepted_on: string
       }>
+
       call_logs: {
         Row: {
           agent_id: string | null
@@ -322,6 +323,7 @@ export type Database = {
           district: string | null
           document_status: string | null
           facilities: string | null
+          form_details: Json
           furniture: string | null
           highlights: string | null
           id: string
@@ -355,6 +357,7 @@ export type Database = {
           district?: string | null
           document_status?: string | null
           facilities?: string | null
+          form_details?: Json
           furniture?: string | null
           highlights?: string | null
           id?: string
@@ -387,6 +390,7 @@ export type Database = {
           district?: string | null
           document_status?: string | null
           facilities?: string | null
+          form_details?: Json
           furniture?: string | null
           highlights?: string | null
           id?: string
@@ -466,6 +470,7 @@ export type Database = {
         Args: { target_property: string; target_employer: string; received_on: string }
         Returns: string
       }
+
       relpos_list_website_accounts: {
         Args: Record<PropertyKey, never>
         Returns: { site_id: string; registration_status: RegistrationStatus; username: string | null; has_password: boolean }[]
